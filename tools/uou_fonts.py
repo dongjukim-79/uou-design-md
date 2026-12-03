@@ -9,7 +9,8 @@ HTML 하나로 남에게 보내는 문서는 폰트 폴더가 같이 가지 않�
   python3 uou_fonts.py --link <HTML이 있을 폴더>  > fonts.css   # 폰트 폴더를 상대 경로로 참조(같은 맥에서만 볼 때)
 
 가중치 매핑(DESIGN-UOU.md): 400 → YDYGO135, 600 → YDYGO155, 700 → YDYGO165.
-라이선스: 윤고딕 웹 임베딩은 UOU 업무용으로 확보됨(DESIGN-UOU.md). UOU 업무 문서에만 쓴다.
+라이선스: 윤고딕 사용권은 UOU 업무용으로 확인됨(2026-11-17). 글꼴 파일은 저장소에 없으니
+각자 UOU_CI_font/ 에 넣는다. UOU 업무 문서에만 쓴다.
 """
 import base64, io, os, sys
 from pathlib import Path
