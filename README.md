@@ -60,3 +60,16 @@ rsync -a --exclude .git --exclude UOU_CI_font ~/Dev/uou-design-md/ <프로젝트
 1. 이 저장소에서 고치고 `CHANGELOG.md`에 한 줄 남겨요.
 2. 앞머리 `revision:` 날짜를 바꿔요.
 3. 커밋하고 올린 뒤 각 프로젝트 사본을 위 방법으로 다시 받아요.
+
+<!-- family:start -->
+## 함께 만든 도구
+
+같은 제작자(Kim DongJu · dongjukim@ulsan.ac.kr)가 만들어 공개한 도구입니다.
+
+- **[UWIN MCP](https://dongjukim-79.github.io/uwin-mcp-dist/intro.html)** — UWIN ERP 업무를 AI 앱에 말로 시키는 자동화 도구 — 품의·예산·출장 등 저장까지
+- **[울산대 규정 MCP](https://dongjukim-79.github.io/uou-rule-mcp/)** — 울산대학교 현행 규정 전체를 AI에서 조문 근거로 검색·인용하는 MCP 서버
+- **[가명화 MCP](https://dongjukim-79.github.io/pseudonymizer-mcp/)** — 생성형 AI로 민감자료를 다룰 때 개인정보를 내 PC에서 가역 가명화하는 엔진 + MCP 서버
+- **[행사의 여왕](https://github.com/dongjukim-79/UOU_Event_Helper)** — 학교 행사(세미나·공유회·경진대회)의 행정 산출물을 계획부터 결과보고까지 만드는 로컬 웹앱
+- **[UOU 디자인 문법 · 울리니 공식형](https://github.com/dongjukim-79/uou-design-ulrinee-classic)** — 정본 디자인 문법 + 공식 마스코트 울리니(공식형)
+- **[UOU 디자인 문법 · 울리니 모던형](https://github.com/dongjukim-79/uou-design-ulrinee-modern)** — 모던형 디자인 문법 + 공식 마스코트 울리니
+<!-- family:end -->
