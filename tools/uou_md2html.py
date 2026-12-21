@@ -54,20 +54,20 @@ FIG_MASK = """<div class="flow">
 <div class="step hl"><b>① 정규식 마스킹</b><small>1차 · 주민·계좌 등 패턴 있는 것<br>저장 전에 가림</small></div><div class="arr">→</div>
 <div class="step">MD·OCR 캐시 저장</div><div class="arr">→</div>
 <div class="step hl"><b>② DGX 요약·분류</b><small>2차 · 패턴 없는 것 "의심" 표시<br>→ 사람 확인 전까지 검색 제외</small></div><div class="arr">→</div>
-<div class="step">3090 임베딩 → 색인</div><div class="arr">→</div>
+<div class="step">GPU 서버 임베딩 → 색인</div><div class="arr">→</div>
 <div class="step hl"><b>③ 검색 결과 출력</b><small>3차(선택) · 전화·이메일까지 가림</small></div>
 </div>"""
 FIG_WHERE = """<div class="where">
-<div class="box"><div class="bt">김성주 PC</div>
+<div class="box"><div class="bt">사용자 PC</div>
 <ul><li>MD (마스킹됨) → 조각 나누기</li><li><b>색인 DB</b> (Qdrant 로컬 파일)<br><small>= 조각 본문 + 벡터 + 메타데이터</small></li></ul></div>
 <div class="mid"><div>조각 글자 →</div><div>← 벡터 숫자</div></div>
-<div class="box"><div class="bt">김동주 3090 <small>(테일스케일 사설망)</small></div>
+<div class="box"><div class="bt">GPU 서버 <small>(사설망)</small></div>
 <ul><li>bge-m3 · bge-reranker-v2-m3<br><small>GPU로 계산만</small></li><li><b>저장하지 않음</b><br><small>본문·벡터를 디스크·로그에 남기지 않음</small></li></ul></div>
 </div>
 <div class="flow small">
-<div class="step">질문</div><div class="arr">→</div><div class="step">질문 벡터 받기 <small>3090</small></div><div class="arr">→</div>
+<div class="step">질문</div><div class="arr">→</div><div class="step">질문 벡터 받기 <small>GPU 서버</small></div><div class="arr">→</div>
 <div class="step">PC에서 검색</div><div class="arr">→</div><div class="step">상위 20개</div><div class="arr">→</div>
-<div class="step">리랭크 받기 <small>3090</small></div><div class="arr">→</div><div class="step hl"><b>상위 5개</b></div>
+<div class="step">리랭크 받기 <small>GPU 서버</small></div><div class="arr">→</div><div class="step hl"><b>상위 5개</b></div>
 </div>"""
 if FIGS:
     ns = {}; exec(open(FIGS, encoding="utf-8").read(), ns)
@@ -75,7 +75,7 @@ if FIGS:
         body, n = re.subn(pat, lambda m: fig, body, flags=re.S); assert n == 1, ("그림 교체 실패", pat)
 else:
     body = re.sub(r'<pre><code>[^<]*?1차: 패턴 있는 것.*?</code></pre>', lambda m: FIG_MASK, body, flags=re.S)
-    body = re.sub(r'<pre><code> 김성주 PC.*?</code></pre>', lambda m: FIG_WHERE, body, flags=re.S)
+    body = re.sub(r'<pre><code> \S+ PC.*?</code></pre>', lambda m: FIG_WHERE, body, flags=re.S)
 # 표는 가로 스크롤 감싸기
 body = re.sub(r"<table>", '<div class="tw"><table>', body).replace("</table>", "</table></div>")
 page = f"""<!doctype html>
