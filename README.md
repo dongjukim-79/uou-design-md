@@ -9,6 +9,10 @@ AI(Claude 등)에게 「이 문서대로 만들어」라고 건네거나, 사람
 
 [![미리보기](assets/preview.png)](https://dongjukim-79.github.io/uou-design-md/)
 
+<!-- family-line:start -->
+**같은 제작자의 도구:** [UWIN MCP](https://github.com/dongjukim-79/uwin-mcp-dist) · [울산대 규정 MCP](https://github.com/dongjukim-79/uou-rule-mcp) · [가명화 MCP](https://github.com/dongjukim-79/pseudonymizer-mcp) · [행사의 여왕](https://github.com/dongjukim-79/UOU_Event_Helper) · [주차등록 자동화 도우미](https://github.com/dongjukim-79/uou-parking-helper) → [전체 보기](#함께-만든-도구)
+<!-- family-line:end -->
+
 > 공개 페이지는 윤고딕 대신 Pretendard로 보여요. 실제 업무 문서는 윤고딕을 써요.
 
 ## 들어 있는 것
